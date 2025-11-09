@@ -16,6 +16,7 @@ import {
   User,
   Workflow,
 } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 import {
   Sidebar,
@@ -59,6 +60,15 @@ import { FlowRulesManager } from "@/components/dashboard/flow-rules-manager";
 import { PacketAnalysis } from "@/components/dashboard/packet-analysis";
 
 export default function DashboardPage() {
+  const { toast } = useToast();
+
+  const handleNavClick = (feature: string) => {
+    toast({
+      title: "Coming Soon!",
+      description: `The "${feature}" feature is not yet implemented.`,
+    });
+  };
+
   return (
     <SidebarProvider>
       <Sidebar>
@@ -77,19 +87,19 @@ export default function DashboardPage() {
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton>
+              <SidebarMenuButton onClick={() => handleNavClick("Flows")}>
                 <Workflow />
                 Flows
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton>
+              <SidebarMenuButton onClick={() => handleNavClick("Alerts")}>
                 <AlertTriangle />
                 Alerts
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton>
+              <SidebarMenuButton onClick={() => handleNavClick("Settings")}>
                 <Settings />
                 Settings
               </SidebarMenuButton>
@@ -101,12 +111,12 @@ export default function DashboardPage() {
             <SidebarGroupLabel>Support</SidebarGroupLabel>
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton>
+                <SidebarMenuButton onClick={() => handleNavClick("Help")}>
                   Help
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton>
+                <SidebarMenuButton onClick={() => handleNavClick("Contact Us")}>
                   Contact Us
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -153,10 +163,10 @@ export default function DashboardPage() {
             <DropdownMenuContent align="end">
               <DropdownMenuLabel>My Account</DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem>Settings</DropdownMenuItem>
-              <DropdownMenuItem>Support</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleNavClick("Settings")}>Settings</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleNavClick("Support")}>Support</DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem>Logout</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleNavClick("Logout")}>Logout</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </header>
@@ -167,7 +177,7 @@ export default function DashboardPage() {
               Network Overview
             </h2>
             <div className="flex items-center space-x-2">
-              <Button>
+              <Button onClick={() => handleNavClick("Add New Device")}>
                 <PlusCircle className="mr-2 h-4 w-4" /> Add New Device
               </Button>
             </div>
