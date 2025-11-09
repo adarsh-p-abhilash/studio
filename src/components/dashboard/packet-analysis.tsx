@@ -84,8 +84,8 @@ export function PacketAnalysis() {
           <Alert variant="destructive">
             <AlertTriangle className="h-4 w-4" />
             <AlertTitle>AI Analysis Report</AlertTitle>
-            <AlertDescription className="font-code text-destructive-foreground/90">
-              <pre className="whitespace-pre-wrap">{analysisResult}</pre>
+            <AlertDescription className="font-code text-sm">
+              <pre className="whitespace-pre-wrap font-code">{analysisResult}</pre>
             </AlertDescription>
           </Alert>
         )}
