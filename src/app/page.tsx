@@ -56,6 +56,7 @@ import { StatCard } from "@/components/dashboard/stat-card";
 import { TrafficChart } from "@/components/dashboard/traffic-chart";
 import { NetworkTopology } from "@/components/dashboard/network-topology";
 import { FlowRulesManager } from "@/components/dashboard/flow-rules-manager";
+import { TrafficViewer } from "@/components/dashboard/traffic-viewer";
 
 export default function DashboardPage() {
   const { toast } = useToast();
@@ -199,8 +200,9 @@ export default function DashboardPage() {
               <NetworkTopology />
             </div>
           </div>
-          <div className="grid grid-cols-1 gap-6">
+          <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
             <FlowRulesManager />
+            <TrafficViewer />
           </div>
         </main>
       </SidebarInset>
