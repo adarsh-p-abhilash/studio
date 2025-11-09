@@ -41,7 +41,6 @@ const prompt = ai.definePrompt({
   {{networkTrafficData}}
   `,
   config: {
-    model: 'googleai/gemini-2.5-flash',
     maxOutputTokens: 800,
   },
 });
