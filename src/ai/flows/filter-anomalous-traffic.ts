@@ -40,6 +40,10 @@ const prompt = ai.definePrompt({
   Network Traffic Data:
   {{networkTrafficData}}
   `,
+  config: {
+    model: 'googleai/gemini-2.5-flash',
+    maxOutputTokens: 800,
+  },
 });
 
 const filterAnomalousTrafficFlow = ai.defineFlow(
