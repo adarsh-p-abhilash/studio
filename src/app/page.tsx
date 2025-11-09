@@ -5,16 +5,15 @@ import {
   Activity,
   AlertTriangle,
   Computer,
-  Globe,
   LayoutDashboard,
   PlusCircle,
   Search,
   Server,
-  Settings,
   Share2,
   Signal,
   User,
   Workflow,
+  Network,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -57,7 +56,6 @@ import { StatCard } from "@/components/dashboard/stat-card";
 import { TrafficChart } from "@/components/dashboard/traffic-chart";
 import { NetworkTopology } from "@/components/dashboard/network-topology";
 import { FlowRulesManager } from "@/components/dashboard/flow-rules-manager";
-import { PacketAnalysis } from "@/components/dashboard/packet-analysis";
 
 export default function DashboardPage() {
   const { toast } = useToast();
@@ -84,24 +82,6 @@ export default function DashboardPage() {
               <SidebarMenuButton isActive>
                 <LayoutDashboard />
                 Dashboard
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton onClick={() => handleNavClick("Flows")}>
-                <Workflow />
-                Flows
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton onClick={() => handleNavClick("Alerts")}>
-                <AlertTriangle />
-                Alerts
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton onClick={() => handleNavClick("Settings")}>
-                <Settings />
-                Settings
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
@@ -163,7 +143,6 @@ export default function DashboardPage() {
             <DropdownMenuContent align="end">
               <DropdownMenuLabel>My Account</DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => handleNavClick("Settings")}>Settings</DropdownMenuItem>
               <DropdownMenuItem onClick={() => handleNavClick("Support")}>Support</DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={() => handleNavClick("Logout")}>Logout</DropdownMenuItem>
@@ -220,13 +199,8 @@ export default function DashboardPage() {
               <NetworkTopology />
             </div>
           </div>
-          <div className="grid grid-cols-1 gap-6 xl:grid-cols-5">
-            <div className="xl:col-span-3">
-              <FlowRulesManager />
-            </div>
-            <div className="xl:col-span-2">
-              <PacketAnalysis />
-            </div>
+          <div className="grid grid-cols-1 gap-6">
+            <FlowRulesManager />
           </div>
         </main>
       </SidebarInset>
