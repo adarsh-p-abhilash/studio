@@ -1,6 +1,6 @@
 "use client";
 
-import { Server, Switch, Computer } from "lucide-react";
+import { Server, Network, Computer } from "lucide-react";
 import {
   Card,
   CardContent,
@@ -34,7 +34,7 @@ export function NetworkTopology() {
         <Line className="w-px h-6" />
         <div className="flex gap-16 items-center">
             <div className="flex flex-col items-center gap-2">
-                <Node icon={<Switch className="text-primary" />} label="Switch 1" />
+                <Node icon={<Network className="text-primary" />} label="Switch 1" />
                  <Line className="w-px h-4" />
                 <div className="flex gap-4">
                     <Line className="w-4 h-px -mr-4 mt-6" />
@@ -45,7 +45,7 @@ export function NetworkTopology() {
             </div>
              <Line className="w-16 h-px -mt-16" />
              <div className="flex flex-col items-center gap-2">
-                <Node icon={<Switch className="text-primary" />} label="Switch 2" />
+                <Node icon={<Network className="text-primary" />} label="Switch 2" />
                  <Line className="w-px h-4" />
                 <div className="flex gap-4">
                     <Line className="w-4 h-px -mr-4 mt-6" />
